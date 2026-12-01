@@ -1,0 +1,10 @@
+# Don't include personal inputs for Advent of Code	
+*.txt
+
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
