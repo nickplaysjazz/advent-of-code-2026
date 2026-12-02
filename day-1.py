@@ -83,7 +83,7 @@ def find_top_three_least_common(data):
 
 def main():
     if len(sys.argv[1:]) != 1:
-        sys.exit("Usage: uv run day-1.py <input_data_file>")
+        sys.exit(f"Usage: uv run {Path(__file__).name} <input_data_file>")
 
     filename = sys.argv[1:][0]
 
