@@ -22,11 +22,7 @@ def read_file(filename):
 
         data = np.array(raw_data)
     except IOError as e:
-        sys.exit(
-            str(Path(__file__).name)
-            + f"Unable to read configuration file {filename}!"
-            + str(e)
-        )
+        sys.exit(str(Path(__file__).name) + f"Unable to read file {filename}!" + str(e))
 
     return data
 
