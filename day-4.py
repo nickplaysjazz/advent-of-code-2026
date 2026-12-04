@@ -16,27 +16,30 @@ def read_file(filename):
     try:
         with open(filename, mode="r") as f:
             raw_data = list(f.read().split("\n"))
-            data = [r for r in raw_data if r[0] != '#']
+            data = [r for r in raw_data if r[0] != "#"]
 
     except IOError as e:
         sys.exit(str(Path(__file__).name) + f"Unable to read file {filename}!" + str(e))
 
     return data
 
+
 def count_num_instr(code):
     """Split barcode into sub-barcodes of a fixed length, and compare the letters between subcodes. Repair ? or reject when a mismatch occurs."""
     for l in range(1, len(code)):
         is_working = True
-        subcodes = [code[i:i + l] for i in range(0, len(code), l)]
+        subcodes = [code[i : i + l] for i in range(0, len(code), l)]
 
         master_subcode = subcodes[0]
         for s in subcodes:
             for it, n in enumerate(s):
                 if n != master_subcode[it]:
-                    if master_subcode[it] == '?':
+                    if master_subcode[it] == "?":
                         # Replace ? in master subcode with letter if possible
-                        master_subcode = master_subcode[:it] + n + master_subcode[it+1:]
-                    elif n == '?':
+                        master_subcode = (
+                            master_subcode[:it] + n + master_subcode[it + 1 :]
+                        )
+                    elif n == "?":
                         continue
                     else:
                         is_working = False
@@ -44,7 +47,7 @@ def count_num_instr(code):
 
         if is_working == True:
             return l
-            
+
     return len(code)
 
 
